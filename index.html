@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시험대비 2026-1 중간고사 중국어 초급</title>
+  <style>
+    :root {
+      --bg: #f5fff7;
+      --bg-2: #eefcf1;
+      --card: #ffffff;
+      --ink: #234032;
+      --sub: #5d7a68;
+      --mint: #8fd9a8;
+      --mint-2: #c9f2d5;
+      --mint-3: #eafcf0;
+      --leaf: #63b97f;
+      --leaf-deep: #2f8d54;
+      --good: #1f9d55;
+      --bad: #d04d5c;
+      --line: #cfead7;
+      --shadow: 0 12px 28px rgba(76, 153, 104, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #fbfffc 100%);
+      color: var(--ink);
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #f0fff4, #fbfff4);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--sub);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .controls,
+    .lesson-tabs,
+    .top-actions,
+    .category-tabs,
+    .sub-tabs,
+    .writing-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button,
+    select,
+    input[type="search"],
+    input[type="range"] {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      transition: .18s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    .active {
+      background: linear-gradient(180deg, var(--leaf) 0%, var(--leaf-deep) 100%);
+      color: white;
+      border-color: var(--leaf-deep);
+    }
+
+    .searchbar {
+      width: min(430px, 100%);
+      padding: 12px 16px;
+      outline: none;
+    }
+
+    .panel {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .sidebar,
+    .main {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      padding: 18px;
+      position: sticky;
+      top: 16px;
+      height: fit-content;
+    }
+
+    .main {
+      padding: 18px;
+      min-height: 60vh;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 14px;
+    }
+
+    .scope-card,
+    .rule-box,
+    .text-card,
+    .fill-card,
+    .writing-card,
+    .paint-card,
+    .quiz-card {
+      background: linear-gradient(180deg, #fff 0%, #fcfffc 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .scope-card {
+      padding: 14px;
+      margin-bottom: 12px;
+      background: linear-gradient(180deg, var(--mint-3) 0%, #f8fff9 100%);
+    }
+
+    .scope-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .scope-card p,
+    .meta,
+    .helper,
+    .footer-note,
+    .text-meta,
+    .fill-meta,
+    .writing-meta,
+    .paint-help {
+      margin: 0;
+      color: var(--sub);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .scorebox {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .scorebox strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 4px;
+      color: var(--leaf-deep);
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .quiz-card,
+    .text-card,
+    .fill-card,
+    .writing-card,
+    .paint-card {
+      padding: 18px;
+    }
+
+    .quiz-head,
+    .text-head,
+    .fill-head,
+    .writing-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #effcf3;
+      border: 1px solid var(--line);
+      color: var(--leaf-deep);
+    }
+
+    .hanzi,
+    .text-title,
+    .writing-char {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .meaning,
+    .text-meaning,
+    .writing-meaning {
+      font-size: 15px;
+      color: var(--sub);
+      margin-top: 8px;
+      line-height: 1.7;
+    }
+
+    .tokens,
+    .fill-options,
+    .writing-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .token-row,
+    .fill-option,
+    .writing-box {
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      background: #fbfffc;
+    }
+
+    .token-top,
+    .writing-box-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .token-hanzi,
+    .writing-char {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .token-base,
+    .writing-pinyin,
+    .fill-option small {
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .tone-buttons,
+    .check-row,
+    .fill-actions,
+    .paint-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tone-btn {
+      min-width: 52px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .tone-btn.selected,
+    .fill-option.selected {
+      background: #daf7e2;
+      border-color: var(--leaf);
+      color: var(--leaf-deep);
+    }
+
+    .primary {
+      background: linear-gradient(180deg, var(--leaf) 0%, var(--leaf-deep) 100%);
+      border-color: var(--leaf-deep);
+      color: white;
+      font-weight: 700;
+    }
+
+    .secondary {
+      background: white;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .result,
+    .fill-result {
+      margin-top: 14px;
+      border-radius: 18px;
+      padding: 14px;
+      display: none;
+      line-height: 1.7;
+    }
+
+    .result.good,
+    .fill-result.good {
+      display: block;
+      background: #edf9f1;
+      border: 1px solid #bfe7cb;
+      color: #1d6f43;
+    }
+
+    .result.bad,
+    .fill-result.bad {
+      display: block;
+      background: #fff2f2;
+      border: 1px solid #f2c1c1;
+      color: #a93232;
+    }
+
+    .pinyin-big,
+    .text-pinyin,
+    .fill-answer {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .number-pinyin,
+    .text-numbered,
+    .fill-hint {
+      color: var(--sub);
+      font-size: 14px;
+      margin-top: 6px;
+      line-height: 1.7;
+    }
+
+    .dialogue {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .line {
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fbfffc;
+    }
+
+    .line-speaker {
+      font-size: 13px;
+      color: var(--leaf-deep);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .line-hanzi {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .line-pinyin {
+      margin-top: 4px;
+      color: #3f6f53;
+      font-size: 15px;
+    }
+
+    .line-korean {
+      margin-top: 4px;
+      color: var(--sub);
+      font-size: 14px;
+    }
+
+    .fill-question {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.7;
+    }
+
+    .blank {
+      display: inline-block;
+      min-width: 90px;
+      border-bottom: 3px solid var(--leaf);
+      margin: 0 6px;
+      text-align: center;
+      color: var(--leaf-deep);
+    }
+
+    .fill-option {
+      cursor: pointer;
+    }
+
+    .writing-grid {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .stroke-sheet {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .trace-box {
+      aspect-ratio: 1/1;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, transparent 49.4%, rgba(111, 178, 130, 0.18) 49.4%, rgba(111, 178, 130, 0.18) 50.6%, transparent 50.6%),
+        linear-gradient(transparent 49.4%, rgba(111, 178, 130, 0.18) 49.4%, rgba(111, 178, 130, 0.18) 50.6%, transparent 50.6%),
+        linear-gradient(45deg, transparent 49.3%, rgba(111, 178, 130, 0.12) 49.3%, rgba(111, 178, 130, 0.12) 50.7%, transparent 50.7%),
+        linear-gradient(-45deg, transparent 49.3%, rgba(111, 178, 130, 0.12) 49.3%, rgba(111, 178, 130, 0.12) 50.7%, transparent 50.7%),
+        #f8fff9;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trace-box span {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(58px, 8vw, 90px);
+      color: rgba(111, 178, 130, 0.22);
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .paint-canvas-wrap {
+      margin-top: 14px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: #f9fffb;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      background:
+        linear-gradient(90deg, transparent 49.7%, rgba(111,178,130,.12) 49.7%, rgba(111,178,130,.12) 50.3%, transparent 50.3%),
+        linear-gradient(transparent 49.7%, rgba(111,178,130,.12) 49.7%, rgba(111,178,130,.12) 50.3%, transparent 50.3%),
+        #ffffff;
+      touch-action: none;
+    }
+
+    .paint-target {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--leaf-deep);
+    }
+
+    .paint-size {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--sub);
+      font-size: 14px;
+    }
+
+    .empty {
+      padding: 48px 18px;
+      text-align: center;
+      color: var(--sub);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .panel {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .scoreboard {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .stroke-sheet {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>시험대비 2026-1 중간고사 중국어 초급 🍀</h1>
+      <p class="subtitle">
+        한자를 보고 각 음절의 성조를 0·1·2·3·4 중에서 고르고, 제출하면 정답을 <strong>(nǐ hǎo)</strong>처럼 보여주는 연습 사이트야.<br>
+        본문 보기, 빈칸 채우기, 한자 쓰기, 간이 그림판까지 한 번에 넣어서 시험 직전 복습용으로 쓰기 좋게 만들었어.
+      </p>
+
+      <div class="lesson-tabs" id="lessonTabs"></div>
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="controls hidden" id="modeTabs"></div>
+      <div class="sub-tabs hidden" id="textTabs"></div>
+      <div class="writing-tabs hidden" id="writingTabs"></div>
+
+      <div class="top-actions">
+        <input class="searchbar" id="searchInput" type="search" placeholder="한자, 뜻, 병음으로 찾기 예) 你好 / 바쁘다 / mang / 明天" />
+        <button id="shuffleBtn">랜덤 섞기</button>
+        <button id="wrongOnlyBtn">오답만 보기</button>
+        <button id="resetProgressBtn">기록 초기화</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <aside class="sidebar">
+        <h2 class="section-title">교수님 찝은 범위 📝</h2>
+
+        <div class="scope-card">
+          <h3>1과</h3>
+          <p>교재 20, 21쪽 · 22쪽 1번(인칭대명사), 6번 “他是中国人。” · 24쪽 3번 “您好贵姓？” · 5번 “您学习汉语吗？”</p>
+          <p class="meta">중국어 쓰기 대상: 好, 什么, 哪, 我是韩国人, 不太舒服吗, 我叫吉泰玧</p>
+        </div>
+
+        <div class="scope-card">
+          <h3>2과</h3>
+          <p>32, 33, 34쪽 1번(지시대명사) · 37쪽 5번</p>
+          <p class="meta">중국어 쓰기 대상: 你去哪儿, 不, 不去</p>
+        </div>
+
+        <div class="scope-card">
+          <h3>3과</h3>
+          <p>44, 45, 49쪽 3번, 50쪽 6번, 51쪽 谢谢 / 不客气 / 对不起 / 没关系</p>
+          <p class="meta">중국어 쓰기 대상: 多, 忙, 怎么样, 不太</p>
+        </div>
+
+        <div class="scope-card">
+          <h3>4과</h3>
+          <p>57쪽 · 几位 (수업자료)</p>
+          <p class="meta">중국어 쓰기 대상: 这, 这儿, 那, 那儿, 多大了, 几, 几岁, 两, 个</p>
+        </div>
+
+        <div class="scope-card">
+          <h3>5과</h3>
+          <p>68, 69쪽</p>
+          <p class="meta">중국어 쓰기 대상: 有, 没有, 年, 月, 号, 今天, 明天, 上, 下</p>
+        </div>
+
+        <div class="rule-box">
+          <h4>시험에서 특히 조심 🎯</h4>
+          <p class="helper">1) 고유명사는 제외하고 병음을 암기하기<br>2) 숫자병음과 성조 표시형 병음을 서로 대조하며 암기하기<br>3) <strong>不</strong>, <strong>一</strong> 성조 변화 따로 체크하기<br>4) neutral tone(경성)도 꼭 구분하기</p>
+        </div>
+
+        <div class="scoreboard">
+          <div class="scorebox"><strong id="totalCount">0</strong><span>전체</span></div>
+          <div class="scorebox"><strong id="correctCount">0</strong><span>정답</span></div>
+          <div class="scorebox"><strong id="wrongCount">0</strong><span>오답</span></div>
+        </div>
+
+        <div class="footer-note" style="margin-top:18px;">
+          초중생도 이해 쉽게 정리 🌼<br>
+          <strong>문제는 숫자로 풀고, 본문은 통으로 읽고, 한자는 직접 써보면서 외운다.</strong><br>
+          그래서 듣기·읽기·쓰기 감각을 같이 잡을 수 있어.
+        </div>
+      </aside>
+
+      <main class="main">
+        <h2 class="section-title" id="mainTitle">문제 목록</h2>
+        <div id="quizSection"><div class="card-grid" id="quizList"></div></div>
+        <div id="textSection" class="hidden"><div class="card-grid" id="textList"></div></div>
+        <div id="fillSection" class="hidden"><div class="card-grid" id="fillList"></div></div>
+        <div id="writingSection" class="hidden"><div class="card-grid" id="writingList"></div><div class="paint-card" id="paintCard"></div></div>
+        <div class="empty" id="emptyState" style="display:none;">조건에 맞는 자료가 아직 없어 👀 다른 과나 카테고리를 눌러보자!</div>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const lessons = ["전체", "1과", "2과", "3과", "4과", "5과"];
+    const categories = [
+      { key: "quiz", label: "성조 퀴즈" },
+      { key: "text", label: "본문 보기" },
+      { key: "fill", label: "빈칸 채우기" },
+      { key: "writing", label: "한자 쓰기" }
+    ];
+    const modes = [
+      { key: "all", label: "전체 문제" },
+      { key: "picked", label: "교수님 찝은 것" },
+      { key: "writing", label: "중국어 쓰기 대상" }
+    ];
+    const textModes = [
+      { key: "all", label: "전체 본문" },
+      { key: "picked", label: "교수님 범위 중심" }
+    ];
+    const writingModes = [
+      { key: "all", label: "전체 글자" },
+      { key: "writing", label: "쓰기 대상만" },
+      { key: "name", label: "내 이름 쓰기" }
+    ];
+
+    const quizzes = [
+      { id: "l1-hello", lesson: "1과", picked: true, writing: true, title: "기본 인사", hanzi: "你好", meaning: "안녕", display: "nǐ hǎo", numbered: "ni3 hao3", tags: ["인사", "기본", "쓰기"], tokens: [{ hanzi: "你", base: "ni", tone: 3, marked: "nǐ" }, { hanzi: "好", base: "hao", tone: 3, marked: "hǎo" }] },
+      { id: "l1-name", lesson: "1과", picked: true, writing: true, title: "이름 묻기", hanzi: "你叫什么名字？", meaning: "너는 이름이 뭐니?", display: "nǐ jiào shénme míngzi", numbered: "ni3 jiao4 shen2 me0 ming2 zi0", tags: ["자기소개", "질문", "什么"], tokens: [{ hanzi: "你", base: "ni", tone: 3, marked: "nǐ" }, { hanzi: "叫", base: "jiao", tone: 4, marked: "jiào" }, { hanzi: "什", base: "shen", tone: 2, marked: "shén" }, { hanzi: "么", base: "me", tone: 0, marked: "me" }, { hanzi: "名", base: "ming", tone: 2, marked: "míng" }, { hanzi: "字", base: "zi", tone: 0, marked: "zi" }] },
+      { id: "l1-country-q", lesson: "1과", picked: true, writing: true, title: "국적 묻기", hanzi: "你是哪国人？", meaning: "너는 어느 나라 사람이니?", display: "nǐ shì nǎ guó rén", numbered: "ni3 shi4 na3 guo2 ren2", tags: ["국적", "질문", "哪"], tokens: [{ hanzi: "你", base: "ni", tone: 3, marked: "nǐ" }, { hanzi: "是", base: "shi", tone: 4, marked: "shì" }, { hanzi: "哪", base: "na", tone: 3, marked: "nǎ" }, { hanzi: "国", base: "guo", tone: 2, marked: "guó" }, { hanzi: "人", base: "ren", tone: 2, marked: "rén" }] },
+      { id: "l1-korean", lesson: "1과", picked: true, writing: true, title: "국적 대답", hanzi: "我是韩国人。", meaning: "저는 한국 사람입니다.", display: "wǒ shì Hánguó rén", numbered: "wo3 shi4 Han2 guo2 ren2", tags: ["국적", "쓰기"], tokens: [{ hanzi: "我", base: "wo", tone: 3, marked: "wǒ" }, { hanzi: "是", base: "shi", tone: 4, marked: "shì" }, { hanzi: "韩", base: "Han", tone: 2, marked: "Hán" }, { hanzi: "国", base: "guo", tone: 2, marked: "guó" }, { hanzi: "人", base: "ren", tone: 2, marked: "rén" }] },
+      { id: "l1-nin-guixing", lesson: "1과", picked: true, writing: false, title: "존댓말 이름 묻기", hanzi: "您贵姓？", meaning: "성함이 어떻게 되세요?", display: "nín guì xìng", numbered: "nin2 gui4 xing4", tags: ["존댓말", "교수님찝음"], tokens: [{ hanzi: "您", base: "nin", tone: 2, marked: "nín" }, { hanzi: "贵", base: "gui", tone: 4, marked: "guì" }, { hanzi: "姓", base: "xing", tone: 4, marked: "xìng" }] },
+      { id: "l1-study-chinese", lesson: "1과", picked: true, writing: false, title: "중국어 공부 여부", hanzi: "您学习汉语吗？", meaning: "중국어를 공부하세요?", display: "nín xué Hànyǔ ma", numbered: "nin2 xue2 Han4 yu3 ma0", tags: ["질문", "교수님찝음"], tokens: [{ hanzi: "您", base: "nin", tone: 2, marked: "nín" }, { hanzi: "学", base: "xue", tone: 2, marked: "xué" }, { hanzi: "汉", base: "Han", tone: 4, marked: "Hàn" }, { hanzi: "语", base: "yu", tone: 3, marked: "yǔ" }, { hanzi: "吗", base: "ma", tone: 0, marked: "ma" }] },
+      { id: "l2-where-go", lesson: "2과", picked: true, writing: true, title: "어디 가니", hanzi: "你去哪儿？", meaning: "너 어디 가니?", display: "nǐ qù nǎr", numbered: "ni3 qu4 nar3", tags: ["장소", "哪儿", "쓰기"], tokens: [{ hanzi: "你", base: "ni", tone: 3, marked: "nǐ" }, { hanzi: "去", base: "qu", tone: 4, marked: "qù" }, { hanzi: "哪儿", base: "nar", tone: 3, marked: "nǎr" }] },
+      { id: "l2-no", lesson: "2과", picked: true, writing: true, title: "부정 단독", hanzi: "不", meaning: "아니 / 안", display: "bù", numbered: "bu4", tags: ["부정", "쓰기", "성조변화주의"], tokens: [{ hanzi: "不", base: "bu", tone: 4, marked: "bù" }] },
+      { id: "l2-buqu", lesson: "2과", picked: true, writing: true, title: "안 가다", hanzi: "不去", meaning: "가지 않는다", display: "bú qù", numbered: "bu2 qu4", tags: ["부정", "쓰기", "성조변화주의"], tokens: [{ hanzi: "不", base: "bu", tone: 2, marked: "bú" }, { hanzi: "去", base: "qu", tone: 4, marked: "qù" }] },
+      { id: "l2-lib-youne", lesson: "2과", picked: true, writing: false, title: "장소 말하기", hanzi: "我去图书馆，你呢？", meaning: "나는 도서관에 가. 너는?", display: "wǒ qù túshūguǎn, nǐ ne", numbered: "wo3 qu4 tu2 shu1 guan3 ni3 ne0", tags: ["도서관", "교수님찝음"], tokens: [{ hanzi: "我", base: "wo", tone: 3, marked: "wǒ" }, { hanzi: "去", base: "qu", tone: 4, marked: "qù" }, { hanzi: "图", base: "tu", tone: 2, marked: "tú" }, { hanzi: "书", base: "shu", tone: 1, marked: "shū" }, { hanzi: "馆", base: "guan", tone: 3, marked: "guǎn" }, { hanzi: "你", base: "ni", tone: 3, marked: "nǐ" }, { hanzi: "呢", base: "ne", tone: 0, marked: "ne" }] },
+      { id: "l2-learn-chinese-ma", lesson: "2과", picked: true, writing: false, title: "너 중국어 배워?", hanzi: "你学汉语吗？", meaning: "너 중국어 공부하니?", display: "nǐ xué Hànyǔ ma", numbered: "ni3 xue2 Han4 yu3 ma0", tags: ["교수님찝음", "질문"], tokens: [{ hanzi: "你", base: "ni", tone: 3, marked: "nǐ" }, { hanzi: "学", base: "xue", tone: 2, marked: "xué" }, { hanzi: "汉", base: "Han", tone: 4, marked: "Hàn" }, { hanzi: "语", base: "yu", tone: 3, marked: "yǔ" }, { hanzi: "吗", base: "ma", tone: 0, marked: "ma" }] },
+      { id: "l2-you-too-learn", lesson: "2과", picked: true, writing: false, title: "너도 중국어 배워?", hanzi: "你也学汉语吗？", meaning: "너도 중국어 공부하니?", display: "nǐ yě xué Hànyǔ ma", numbered: "ni3 ye3 xue2 Han4 yu3 ma0", tags: ["교수님찝음", "也"], tokens: [{ hanzi: "你", base: "ni", tone: 3, marked: "nǐ" }, { hanzi: "也", base: "ye", tone: 3, marked: "yě" }, { hanzi: "学", base: "xue", tone: 2, marked: "xué" }, { hanzi: "汉", base: "Han", tone: 4, marked: "Hàn" }, { hanzi: "语", base: "yu", tone: 3, marked: "yǔ" }, { hanzi: "吗", base: "ma", tone: 0, marked: "ma" }] },
+      { id: "l2-you-not-learn", lesson: "2과", picked: true, writing: false, title: "너 중국어 안 배워?", hanzi: "你不学汉语吗？", meaning: "너 중국어 공부 안 하니?", display: "nǐ bù xué Hànyǔ ma", numbered: "ni3 bu4 xue2 Han4 yu3 ma0", tags: ["교수님찝음", "부정"], tokens: [{ hanzi: "你", base: "ni", tone: 3, marked: "nǐ" }, { hanzi: "不", base: "bu", tone: 4, marked: "bù" }, { hanzi: "学", base: "xue", tone: 2, marked: "xué" }, { hanzi: "汉", base: "Han", tone: 4, marked: "Hàn" }, { hanzi: "语", base: "yu", tone: 3, marked: "yǔ" }, { hanzi: "吗", base: "ma", tone: 0, marked: "ma" }] },
+      { id: "l3-long-no-see", lesson: "3과", picked: true, writing: false, title: "오랜만이야", hanzi: "好久不见！", meaning: "오랜만이야!", display: "hǎojiǔ bújiàn", numbered: "hao3 jiu3 bu2 jian4", tags: ["인사", "不변조"], tokens: [{ hanzi: "好", base: "hao", tone: 3, marked: "hǎo" }, { hanzi: "久", base: "jiu", tone: 3, marked: "jiǔ" }, { hanzi: "不", base: "bu", tone: 2, marked: "bú" }, { hanzi: "见", base: "jian", tone: 4, marked: "jiàn" }] },
+      { id: "l3-busy-q", lesson: "3과", picked: true, writing: false, title: "바쁘니", hanzi: "最近忙吗？", meaning: "요즘 바쁘니?", display: "zuìjìn máng ma", numbered: "zui4 jin4 mang2 ma0", tags: ["바쁘다", "질문"], tokens: [{ hanzi: "最", base: "zui", tone: 4, marked: "zuì" }, { hanzi: "近", base: "jin", tone: 4, marked: "jìn" }, { hanzi: "忙", base: "mang", tone: 2, marked: "máng" }, { hanzi: "吗", base: "ma", tone: 0, marked: "ma" }] },
+      { id: "l3-very-busy", lesson: "3과", picked: false, writing: true, title: "매우 바쁘다", hanzi: "很忙", meaning: "아주 바쁘다", display: "hěn máng", numbered: "hen3 mang2", tags: ["忙", "쓰기"], tokens: [{ hanzi: "很", base: "hen", tone: 3, marked: "hěn" }, { hanzi: "忙", base: "mang", tone: 2, marked: "máng" }] },
+      { id: "l3-homework-many-q", lesson: "3과", picked: true, writing: false, title: "숙제 많아", hanzi: "作业多吗？", meaning: "숙제가 많니?", display: "zuòyè duō ma", numbered: "zuo4 ye4 duo1 ma0", tags: ["숙제", "多"], tokens: [{ hanzi: "作", base: "zuo", tone: 4, marked: "zuò" }, { hanzi: "业", base: "ye", tone: 4, marked: "yè" }, { hanzi: "多", base: "duo", tone: 1, marked: "duō" }, { hanzi: "吗", base: "ma", tone: 0, marked: "ma" }] },
+      { id: "l3-how-about-body", lesson: "3과", picked: true, writing: true, title: "몸 상태 묻기", hanzi: "你身体怎么样？", meaning: "몸은 어때?", display: "nǐ shēntǐ zěnmeyàng", numbered: "ni3 shen1 ti3 zen3 me0 yang4", tags: ["怎么样", "쓰기"], tokens: [{ hanzi: "你", base: "ni", tone: 3, marked: "nǐ" }, { hanzi: "身", base: "shen", tone: 1, marked: "shēn" }, { hanzi: "体", base: "ti", tone: 3, marked: "tǐ" }, { hanzi: "怎", base: "zen", tone: 3, marked: "zěn" }, { hanzi: "么", base: "me", tone: 0, marked: "me" }, { hanzi: "样", base: "yang", tone: 4, marked: "yàng" }] },
+      { id: "l3-not-too", lesson: "3과", picked: true, writing: true, title: "그다지 ~ 않다", hanzi: "不太", meaning: "그다지 ~ 아니다", display: "bú tài", numbered: "bu2 tai4", tags: ["쓰기", "不변조"], tokens: [{ hanzi: "不", base: "bu", tone: 2, marked: "bú" }, { hanzi: "太", base: "tai", tone: 4, marked: "tài" }] },
+      { id: "l3-not-comfortable", lesson: "3과", picked: true, writing: true, title: "몸이 편치 않다", hanzi: "我最近不太舒服。", meaning: "저는 요즘 몸이 좀 안 좋아요.", display: "wǒ zuìjìn bú tài shūfu", numbered: "wo3 zui4 jin4 bu2 tai4 shu1 fu0", tags: ["불편", "쓰기"], tokens: [{ hanzi: "我", base: "wo", tone: 3, marked: "wǒ" }, { hanzi: "最", base: "zui", tone: 4, marked: "zuì" }, { hanzi: "近", base: "jin", tone: 4, marked: "jìn" }, { hanzi: "不", base: "bu", tone: 2, marked: "bú" }, { hanzi: "太", base: "tai", tone: 4, marked: "tài" }, { hanzi: "舒", base: "shu", tone: 1, marked: "shū" }, { hanzi: "服", base: "fu", tone: 0, marked: "fu" }] },
+      { id: "l3-thanks", lesson: "3과", picked: true, writing: false, title: "감사", hanzi: "谢谢！", meaning: "고맙습니다", display: "xièxie", numbered: "xie4 xie0", tags: ["관용표현"], tokens: [{ hanzi: "谢", base: "xie", tone: 4, marked: "xiè" }, { hanzi: "谢", base: "xie", tone: 0, marked: "xie" }] },
+      { id: "l3-not-at-all", lesson: "3과", picked: true, writing: false, title: "천만에요", hanzi: "不客气。", meaning: "천만에요", display: "bú kèqi", numbered: "bu2 ke4 qi0", tags: ["관용표현", "不변조"], tokens: [{ hanzi: "不", base: "bu", tone: 2, marked: "bú" }, { hanzi: "客", base: "ke", tone: 4, marked: "kè" }, { hanzi: "气", base: "qi", tone: 0, marked: "qi" }] },
+      { id: "l3-sorry", lesson: "3과", picked: true, writing: false, title: "미안합니다", hanzi: "对不起！", meaning: "죄송합니다", display: "duìbuqǐ", numbered: "dui4 bu0 qi3", tags: ["관용표현"], tokens: [{ hanzi: "对", base: "dui", tone: 4, marked: "duì" }, { hanzi: "不", base: "bu", tone: 0, marked: "bu" }, { hanzi: "起", base: "qi", tone: 3, marked: "qǐ" }] },
+      { id: "l3-its-okay", lesson: "3과", picked: true, writing: false, title: "괜찮아요", hanzi: "没关系。", meaning: "괜찮습니다", display: "méi guānxi", numbered: "mei2 guan1 xi0", tags: ["관용표현"], tokens: [{ hanzi: "没", base: "mei", tone: 2, marked: "méi" }, { hanzi: "关", base: "guan", tone: 1, marked: "guān" }, { hanzi: "系", base: "xi", tone: 0, marked: "xi" }] },
+      { id: "l4-zhe", lesson: "4과", picked: true, writing: true, title: "이것 / 이", hanzi: "这", meaning: "이, 이것", display: "zhè", numbered: "zhe4", tags: ["지시대명사", "쓰기"], tokens: [{ hanzi: "这", base: "zhe", tone: 4, marked: "zhè" }] },
+      { id: "l4-zher", lesson: "4과", picked: true, writing: true, title: "여기", hanzi: "这儿", meaning: "여기", display: "zhèr", numbered: "zher4", tags: ["지시대명사", "쓰기"], tokens: [{ hanzi: "这儿", base: "zher", tone: 4, marked: "zhèr" }] },
+      { id: "l4-na", lesson: "4과", picked: true, writing: true, title: "그 / 저", hanzi: "那", meaning: "그, 저, 그것", display: "nà", numbered: "na4", tags: ["지시대명사", "쓰기"], tokens: [{ hanzi: "那", base: "na", tone: 4, marked: "nà" }] },
+      { id: "l4-nar", lesson: "4과", picked: true, writing: true, title: "거기 / 저기", hanzi: "那儿", meaning: "거기, 저기", display: "nàr", numbered: "nar4", tags: ["지시대명사", "쓰기"], tokens: [{ hanzi: "那儿", base: "nar", tone: 4, marked: "nàr" }] },
+      { id: "l4-ji", lesson: "4과", picked: true, writing: true, title: "몇", hanzi: "几", meaning: "몇", display: "jǐ", numbered: "ji3", tags: ["의문사", "쓰기"], tokens: [{ hanzi: "几", base: "ji", tone: 3, marked: "jǐ" }] },
+      { id: "l4-jiwei", lesson: "4과", picked: true, writing: false, title: "몇 분이세요", hanzi: "几位？", meaning: "몇 분이세요?", display: "jǐ wèi", numbered: "ji3 wei4", tags: ["의문사", "수업자료"], tokens: [{ hanzi: "几", base: "ji", tone: 3, marked: "jǐ" }, { hanzi: "位", base: "wei", tone: 4, marked: "wèi" }] },
+      { id: "l4-jisui", lesson: "4과", picked: true, writing: true, title: "몇 살", hanzi: "几岁？", meaning: "몇 살이야?", display: "jǐ suì", numbered: "ji3 sui4", tags: ["나이", "쓰기"], tokens: [{ hanzi: "几", base: "ji", tone: 3, marked: "jǐ" }, { hanzi: "岁", base: "sui", tone: 4, marked: "suì" }] },
+      { id: "l4-duodale", lesson: "4과", picked: true, writing: true, title: "몇 살이에요", hanzi: "多大了？", meaning: "몇 살이에요?", display: "duō dà le", numbered: "duo1 da4 le0", tags: ["나이", "쓰기"], tokens: [{ hanzi: "多", base: "duo", tone: 1, marked: "duō" }, { hanzi: "大", base: "da", tone: 4, marked: "dà" }, { hanzi: "了", base: "le", tone: 0, marked: "le" }] },
+      { id: "l4-liang", lesson: "4과", picked: true, writing: true, title: "둘", hanzi: "两", meaning: "둘, 두 개/두 명", display: "liǎng", numbered: "liang3", tags: ["수량", "쓰기"], tokens: [{ hanzi: "两", base: "liang", tone: 3, marked: "liǎng" }] },
+      { id: "l4-ge", lesson: "4과", picked: true, writing: true, title: "개별 양사", hanzi: "个", meaning: "개, 명 등 기본 양사", display: "gè", numbered: "ge4", tags: ["양사", "쓰기"], tokens: [{ hanzi: "个", base: "ge", tone: 4, marked: "gè" }] },
+      { id: "l5-youkongr", lesson: "5과", picked: true, writing: false, title: "내일 시간 있니", hanzi: "明天有空儿吗？", meaning: "내일 시간 있어?", display: "míngtiān yǒu kòngr ma", numbered: "ming2 tian1 you3 kong4r ma0", tags: ["시간", "有"], tokens: [{ hanzi: "明", base: "ming", tone: 2, marked: "míng" }, { hanzi: "天", base: "tian", tone: 1, marked: "tiān" }, { hanzi: "有", base: "you", tone: 3, marked: "yǒu" }, { hanzi: "空儿", base: "kongr", tone: 4, marked: "kòngr" }, { hanzi: "吗", base: "ma", tone: 0, marked: "ma" }] },
+      { id: "l5-weekday-q", lesson: "5과", picked: true, writing: false, title: "요일 묻기", hanzi: "明天星期几？", meaning: "내일 무슨 요일이야?", display: "míngtiān xīngqī jǐ", numbered: "ming2 tian1 xing1 qi1 ji3", tags: ["요일", "几"], tokens: [{ hanzi: "明", base: "ming", tone: 2, marked: "míng" }, { hanzi: "天", base: "tian", tone: 1, marked: "tiān" }, { hanzi: "星", base: "xing", tone: 1, marked: "xīng" }, { hanzi: "期", base: "qi", tone: 1, marked: "qī" }, { hanzi: "几", base: "ji", tone: 3, marked: "jǐ" }] },
+      { id: "l5-saturday", lesson: "5과", picked: false, writing: false, title: "토요일", hanzi: "星期六", meaning: "토요일", display: "xīngqīliù", numbered: "xing1 qi1 liu4", tags: ["요일"], tokens: [{ hanzi: "星", base: "xing", tone: 1, marked: "xīng" }, { hanzi: "期", base: "qi", tone: 1, marked: "qī" }, { hanzi: "六", base: "liu", tone: 4, marked: "liù" }] },
+      { id: "l5-you", lesson: "5과", picked: true, writing: true, title: "있다", hanzi: "有", meaning: "있다", display: "yǒu", numbered: "you3", tags: ["쓰기"], tokens: [{ hanzi: "有", base: "you", tone: 3, marked: "yǒu" }] },
+      { id: "l5-meiyou", lesson: "5과", picked: true, writing: true, title: "없다", hanzi: "没有", meaning: "없다", display: "méiyǒu", numbered: "mei2 you3", tags: ["쓰기"], tokens: [{ hanzi: "没", base: "mei", tone: 2, marked: "méi" }, { hanzi: "有", base: "you", tone: 3, marked: "yǒu" }] },
+      { id: "l5-year", lesson: "5과", picked: true, writing: true, title: "년", hanzi: "年", meaning: "년", display: "nián", numbered: "nian2", tags: ["쓰기"], tokens: [{ hanzi: "年", base: "nian", tone: 2, marked: "nián" }] },
+      { id: "l5-month", lesson: "5과", picked: true, writing: true, title: "월", hanzi: "月", meaning: "월", display: "yuè", numbered: "yue4", tags: ["쓰기"], tokens: [{ hanzi: "月", base: "yue", tone: 4, marked: "yuè" }] },
+      { id: "l5-day", lesson: "5과", picked: true, writing: true, title: "일 / 날짜 호", hanzi: "号", meaning: "날짜를 셀 때 쓰는 호", display: "hào", numbered: "hao4", tags: ["쓰기"], tokens: [{ hanzi: "号", base: "hao", tone: 4, marked: "hào" }] },
+      { id: "l5-today", lesson: "5과", picked: true, writing: true, title: "오늘", hanzi: "今天", meaning: "오늘", display: "jīntiān", numbered: "jin1 tian1", tags: ["쓰기"], tokens: [{ hanzi: "今", base: "jin", tone: 1, marked: "jīn" }, { hanzi: "天", base: "tian", tone: 1, marked: "tiān" }] },
+      { id: "l5-tomorrow", lesson: "5과", picked: true, writing: true, title: "내일", hanzi: "明天", meaning: "내일", display: "míngtiān", numbered: "ming2 tian1", tags: ["쓰기"], tokens: [{ hanzi: "明", base: "ming", tone: 2, marked: "míng" }, { hanzi: "天", base: "tian", tone: 1, marked: "tiān" }] },
+      { id: "l5-up", lesson: "5과", picked: true, writing: true, title: "위 / 지난", hanzi: "上", meaning: "위 / 지난", display: "shàng", numbered: "shang4", tags: ["쓰기"], tokens: [{ hanzi: "上", base: "shang", tone: 4, marked: "shàng" }] },
+      { id: "l5-down", lesson: "5과", picked: true, writing: true, title: "아래 / 다음", hanzi: "下", meaning: "아래 / 다음", display: "xià", numbered: "xia4", tags: ["쓰기"], tokens: [{ hanzi: "下", base: "xia", tone: 4, marked: "xià" }] }
+    ];
+
+    const texts = [
+      {
+        id: "text-l1-1",
+        lesson: "1과",
+        picked: true,
+        title: "회화 1 · 인사와 자기소개",
+        summary: "본문 통으로 보기",
+        lines: [
+          { speaker: "금보영", hanzi: "你好！", pinyin: "nǐ hǎo", korean: "안녕!" },
+          { speaker: "왕샤오", hanzi: "你好！", pinyin: "nǐ hǎo", korean: "안녕!" },
+          { speaker: "금보영", hanzi: "我叫金宝英。", pinyin: "wǒ jiào Jīn Bǎoyīng", korean: "나는 김보영이야." },
+          { speaker: "왕샤오", hanzi: "我叫王晓。", pinyin: "wǒ jiào Wáng Xiǎo", korean: "나는 왕샤오야." }
+        ]
+      },
+      {
+        id: "text-l1-2",
+        lesson: "1과",
+        picked: true,
+        title: "회화 2 · 이름과 국적",
+        summary: "교수님이 집어준 기본 질문 포함",
+        lines: [
+          { speaker: "학생", hanzi: "老师好！", pinyin: "lǎoshī hǎo", korean: "선생님 안녕하세요!" },
+          { speaker: "선생님", hanzi: "你们好！", pinyin: "nǐmen hǎo", korean: "너희들 안녕!" },
+          { speaker: "선생님", hanzi: "你叫什么名字？", pinyin: "nǐ jiào shénme míngzi", korean: "너는 이름이 뭐니?" },
+          { speaker: "왕샤오", hanzi: "我叫王晓。", pinyin: "wǒ jiào Wáng Xiǎo", korean: "저는 왕샤오예요." },
+          { speaker: "선생님", hanzi: "你呢？", pinyin: "nǐ ne", korean: "너는?" },
+          { speaker: "금보영", hanzi: "我姓金，叫宝英。", pinyin: "wǒ xìng Jīn, jiào Bǎoyīng", korean: "저는 성이 김이고 이름은 보영이에요." },
+          { speaker: "선생님", hanzi: "你是哪国人？", pinyin: "nǐ shì nǎ guó rén", korean: "너는 어느 나라 사람이니?" },
+          { speaker: "금보영", hanzi: "我是韩国人。", pinyin: "wǒ shì Hánguó rén", korean: "저는 한국 사람이에요." }
+        ]
+      },
+      {
+        id: "text-l2-1",
+        lesson: "2과",
+        picked: true,
+        title: "회화 1 · 어디 가니",
+        summary: "장소 말하기",
+        lines: [
+          { speaker: "금보영", hanzi: "嘿，王晓，你去哪儿？", pinyin: "hēi, Wáng Xiǎo, nǐ qù nǎr", korean: "어이, 왕샤오, 너 어디 가?" },
+          { speaker: "왕샤오", hanzi: "去学校，你呢？", pinyin: "qù xuéxiào, nǐ ne", korean: "학교 가, 너는?" },
+          { speaker: "금보영", hanzi: "我也去学校。", pinyin: "wǒ yě qù xuéxiào", korean: "나도 학교 가." },
+          { speaker: "왕샤오", hanzi: "我们一起去吧。", pinyin: "wǒmen yìqǐ qù ba", korean: "우리 같이 가자." }
+        ]
+      },
+      {
+        id: "text-l2-2",
+        lesson: "2과",
+        picked: true,
+        title: "회화 2 · 어디 갈 거야",
+        summary: "도서관, 과사무실 표현 포함",
+        lines: [
+          { speaker: "금보영", hanzi: "李阳，你去学校吗？", pinyin: "Lǐ Yáng, nǐ qù xuéxiào ma", korean: "리양, 너 학교 가니?" },
+          { speaker: "리양", hanzi: "不，我不去学校，去超市。", pinyin: "bù, wǒ bú qù xuéxiào, qù chāoshì", korean: "아니, 나는 학교 안 가고 마트에 가." },
+          { speaker: "리양", hanzi: "你们呢？", pinyin: "nǐmen ne", korean: "너희는?" },
+          { speaker: "금보영", hanzi: "我去图书馆。", pinyin: "wǒ qù túshūguǎn", korean: "나는 도서관에 가." },
+          { speaker: "왕샤오", hanzi: "我去系办公室。", pinyin: "wǒ qù xì bàngōngshì", korean: "나는 학과 사무실에 가." },
+          { speaker: "리양", hanzi: "明天见！", pinyin: "míngtiān jiàn", korean: "내일 보자!" },
+          { speaker: "학생들", hanzi: "再见！", pinyin: "zàijiàn", korean: "잘 가!" }
+        ]
+      },
+      {
+        id: "text-l3-1",
+        lesson: "3과",
+        picked: true,
+        title: "회화 1 · 요즘 바빠",
+        summary: "好久不见, 最近忙吗 포함",
+        lines: [
+          { speaker: "리양", hanzi: "宝英，好久不见。", pinyin: "Bǎoyīng, hǎojiǔ bújiàn", korean: "보영아, 오랜만이야." },
+          { speaker: "금보영", hanzi: "啊，李阳，你好！", pinyin: "A, Lǐ Yáng, nǐ hǎo", korean: "아, 리양! 안녕!" },
+          { speaker: "리양", hanzi: "最近忙吗？", pinyin: "zuìjìn máng ma", korean: "요즘 바빠?" },
+          { speaker: "금보영", hanzi: "很忙，我们作业很多。", pinyin: "hěn máng, wǒmen zuòyè hěn duō", korean: "아주 바빠, 우리 숙제가 많아." }
+        ]
+      },
+      {
+        id: "text-l3-2",
+        lesson: "3과",
+        picked: true,
+        title: "회화 2 · 몸 상태 어때",
+        summary: "怎么样, 不太舒服 포함",
+        lines: [
+          { speaker: "금보영", hanzi: "我最近很累。", pinyin: "wǒ zuìjìn hěn lèi", korean: "나는 요즘 아주 피곤해." },
+          { speaker: "서려홍", hanzi: "你的事儿多吗？", pinyin: "nǐ de shìr duō ma", korean: "네 일 많아?" },
+          { speaker: "금보영", hanzi: "挺多。你呢？", pinyin: "tǐng duō. nǐ ne", korean: "꽤 많아. 너는?" },
+          { speaker: "서려홍", hanzi: "我不太多。", pinyin: "wǒ bú tài duō", korean: "나는 그다지 많지 않아." },
+          { speaker: "금보영", hanzi: "你身体怎么样？", pinyin: "nǐ shēntǐ zěnmeyàng", korean: "몸은 어때?" },
+          { speaker: "서려홍", hanzi: "还好，你呢？", pinyin: "hái hǎo, nǐ ne", korean: "괜찮아, 너는?" },
+          { speaker: "금보영", hanzi: "我最近不太舒服。", pinyin: "wǒ zuìjìn bú tài shūfu", korean: "나는 요즘 몸이 좀 안 좋아." }
+        ]
+      },
+      {
+        id: "text-l5-1",
+        lesson: "5과",
+        picked: true,
+        title: "회화 1 · 내일 시간 있어",
+        summary: "星期几, 有空儿 포함",
+        lines: [
+          { speaker: "금보영", hanzi: "王晓，明天有空儿吗？", pinyin: "Wáng Xiǎo, míngtiān yǒu kòngr ma", korean: "왕샤오, 내일 시간 있어?" },
+          { speaker: "왕샤오", hanzi: "明天星期几？", pinyin: "míngtiān xīngqī jǐ", korean: "내일 무슨 요일인데?" },
+          { speaker: "금보영", hanzi: "是星期六。", pinyin: "shì xīngqīliù", korean: "토요일이야." },
+          { speaker: "왕샤오", hanzi: "有空儿，明天没有课。", pinyin: "yǒu kòngr, míngtiān méiyǒu kè", korean: "시간 있어, 내일 수업 없어." }
+        ]
+      },
+      {
+        id: "text-l5-2",
+        lesson: "5과",
+        picked: true,
+        title: "회화 2 · 시험 날짜",
+        summary: "号, 上/下星期, 今天/明天 포함",
+        lines: [
+          { speaker: "금보영", hanzi: "今天星期六，去长城玩儿吧。", pinyin: "jīntiān xīngqīliù, qù Chángchéng wánr ba", korean: "오늘 토요일이니까 만리장성 가서 놀자." },
+          { speaker: "리양", hanzi: "不行，下星期有英语考试。", pinyin: "bùxíng, xià xīngqī yǒu Yīngyǔ kǎoshì", korean: "안 돼, 다음 주에 영어 시험이 있어." },
+          { speaker: "금보영", hanzi: "几号考试？", pinyin: "jǐ hào kǎoshì", korean: "몇 일에 시험인데?" },
+          { speaker: "리양", hanzi: "五月二十一号。", pinyin: "wǔ yuè èrshíyī hào", korean: "5월 21일이야." },
+          { speaker: "금보영", hanzi: "那下星期天怎么样？", pinyin: "nà xià xīngqītiān zěnmeyàng", korean: "그럼 다음 일요일은 어때?" },
+          { speaker: "리양", hanzi: "到时候再说吧。", pinyin: "dào shíhou zài shuō ba", korean: "그때 가서 다시 말하자." }
+        ]
+      }
+    ];
+
+    const fillBlanks = [
+      {
+        id: "fill-l1-1",
+        lesson: "1과",
+        picked: true,
+        title: "1과 빈칸",
+        prompt: "A: ________！",
+        answer: "你好",
+        options: ["你好", "再见", "谢谢", "对不起"],
+        pinyin: "nǐ hǎo",
+        korean: "안녕!"
+      },
+      {
+        id: "fill-l1-2",
+        lesson: "1과",
+        picked: true,
+        title: "1과 빈칸",
+        prompt: "A: 你叫______名字？",
+        answer: "什么",
+        options: ["哪", "什么", "几", "谁"],
+        pinyin: "shénme",
+        korean: "무슨, 무엇"
+      },
+      {
+        id: "fill-l2-1",
+        lesson: "2과",
+        picked: true,
+        title: "2과 37쪽 5번 스타일",
+        prompt: "A: 您贵姓？\nB: ________。",
+        answer: "我姓金",
+        options: ["我姓金", "我是韩国人", "我去学校", "你呢"],
+        pinyin: "wǒ xìng Jīn",
+        korean: "저는 김씨예요."
+      },
+      {
+        id: "fill-l2-2",
+        lesson: "2과",
+        picked: true,
+        title: "2과 빈칸",
+        prompt: "A: 你去哪儿？\nB: ________。",
+        answer: "我去图书馆",
+        options: ["我去图书馆", "我不太舒服", "最近很忙", "没关系"],
+        pinyin: "wǒ qù túshūguǎn",
+        korean: "저는 도서관에 가요."
+      },
+      {
+        id: "fill-l3-1",
+        lesson: "3과",
+        picked: true,
+        title: "3과 완성하기",
+        prompt: "A: 好久不见！\nB: ________？",
+        answer: "最近忙吗",
+        options: ["最近忙吗", "几号考试", "你去哪儿", "明天星期几"],
+        pinyin: "zuìjìn máng ma",
+        korean: "요즘 바빠?"
+      },
+      {
+        id: "fill-l3-2",
+        lesson: "3과",
+        picked: true,
+        title: "3과 완성하기",
+        prompt: "A: 我最近事儿很多，你呢？\nB: 我______。",
+        answer: "不太忙",
+        options: ["不太忙", "去学校", "有空儿", "几岁"],
+        pinyin: "bú tài máng",
+        korean: "그다지 바쁘지 않아."
+      },
+      {
+        id: "fill-l4-1",
+        lesson: "4과",
+        picked: true,
+        title: "4과 지시대명사",
+        prompt: "A: 这是词典。\nB: ______是图书馆。",
+        answer: "那儿",
+        options: ["这", "那", "这儿", "那儿"],
+        pinyin: "nàr",
+        korean: "저기가 도서관이야."
+      },
+      {
+        id: "fill-l4-2",
+        lesson: "4과",
+        picked: true,
+        title: "4과 의문사",
+        prompt: "A: 你今年______？\nB: 七岁。",
+        answer: "几岁",
+        options: ["几岁", "几位", "几个", "哪儿"],
+        pinyin: "jǐ suì",
+        korean: "몇 살이야?"
+      },
+      {
+        id: "fill-l5-1",
+        lesson: "5과",
+        picked: true,
+        title: "5과 날짜 표현",
+        prompt: "A: 明天有空儿吗？\nB: 有空儿，明天______课。",
+        answer: "没有",
+        options: ["有", "没有", "今天", "下"],
+        pinyin: "méiyǒu",
+        korean: "없어."
+      },
+      {
+        id: "fill-l5-2",
+        lesson: "5과",
+        picked: true,
+        title: "5과 날짜 표현",
+        prompt: "A: 几号考试？\nB: 五月二十一______。",
+        answer: "号",
+        options: ["年", "月", "号", "下"],
+        pinyin: "hào",
+        korean: "호"
+      }
+    ];
+
+    const writingChars = [
+      { id: "w-name-1", lesson: "1과", char: "吉", pinyin: "jí", meaning: "길할 길", writing: true, name: true },
+      { id: "w-name-2", lesson: "1과", char: "泰", pinyin: "tài", meaning: "클 태", writing: true, name: true },
+      { id: "w-name-3", lesson: "1과", char: "玧", pinyin: "yǔn", meaning: "옥빛 윤", writing: true, name: true },
+      { id: "w-1", lesson: "1과", char: "好", pinyin: "hǎo", meaning: "좋다", writing: true },
+      { id: "w-2", lesson: "1과", char: "什", pinyin: "shén", meaning: "무엇", writing: true },
+      { id: "w-3", lesson: "1과", char: "么", pinyin: "me", meaning: "무엇(경성)", writing: true },
+      { id: "w-4", lesson: "1과", char: "哪", pinyin: "nǎ", meaning: "어느", writing: true },
+      { id: "w-5", lesson: "1과", char: "我", pinyin: "wǒ", meaning: "나", writing: true },
+      { id: "w-6", lesson: "1과", char: "是", pinyin: "shì", meaning: "~이다", writing: true },
+      { id: "w-7", lesson: "1과", char: "韩", pinyin: "hán", meaning: "한국 한", writing: true },
+      { id: "w-8", lesson: "1과", char: "国", pinyin: "guó", meaning: "나라", writing: true },
+      { id: "w-9", lesson: "1과", char: "人", pinyin: "rén", meaning: "사람", writing: true },
+      { id: "w-10", lesson: "1과", char: "叫", pinyin: "jiào", meaning: "~라고 부르다", writing: true },
+      { id: "w-11", lesson: "2과", char: "去", pinyin: "qù", meaning: "가다", writing: true },
+      { id: "w-12", lesson: "2과", char: "儿", pinyin: "r", meaning: "얼화", writing: true },
+      { id: "w-13", lesson: "2과", char: "不", pinyin: "bù / bú", meaning: "아니다 / 안", writing: true },
+      { id: "w-14", lesson: "3과", char: "多", pinyin: "duō", meaning: "많다", writing: true },
+      { id: "w-15", lesson: "3과", char: "忙", pinyin: "máng", meaning: "바쁘다", writing: true },
+      { id: "w-16", lesson: "3과", char: "怎", pinyin: "zěn", meaning: "어떻게", writing: true },
+      { id: "w-17", lesson: "3과", char: "样", pinyin: "yàng", meaning: "모양, 상태", writing: true },
+      { id: "w-18", lesson: "3과", char: "太", pinyin: "tài", meaning: "너무, 꽤", writing: true },
+      { id: "w-19", lesson: "4과", char: "这", pinyin: "zhè", meaning: "이", writing: true },
+      { id: "w-20", lesson: "4과", char: "那", pinyin: "nà", meaning: "그, 저", writing: true },
+      { id: "w-21", lesson: "4과", char: "几", pinyin: "jǐ", meaning: "몇", writing: true },
+      { id: "w-22", lesson: "4과", char: "岁", pinyin: "suì", meaning: "살", writing: true },
+      { id: "w-23", lesson: "4과", char: "两", pinyin: "liǎng", meaning: "둘", writing: true },
+      { id: "w-24", lesson: "4과", char: "个", pinyin: "gè", meaning: "개", writing: true },
+      { id: "w-25", lesson: "5과", char: "有", pinyin: "yǒu", meaning: "있다", writing: true },
+      { id: "w-26", lesson: "5과", char: "没", pinyin: "méi", meaning: "없다", writing: true },
+      { id: "w-27", lesson: "5과", char: "年", pinyin: "nián", meaning: "년", writing: true },
+      { id: "w-28", lesson: "5과", char: "月", pinyin: "yuè", meaning: "월", writing: true },
+      { id: "w-29", lesson: "5과", char: "号", pinyin: "hào", meaning: "날짜 호", writing: true },
+      { id: "w-30", lesson: "5과", char: "今", pinyin: "jīn", meaning: "이제, 오늘", writing: true },
+      { id: "w-31", lesson: "5과", char: "明", pinyin: "míng", meaning: "밝다, 내일", writing: true },
+      { id: "w-32", lesson: "5과", char: "上", pinyin: "shàng", meaning: "위, 지난", writing: true },
+      { id: "w-33", lesson: "5과", char: "下", pinyin: "xià", meaning: "아래, 다음", writing: true }
+    ];
+
+    const state = {
+      lesson: "전체",
+      category: "quiz",
+      mode: "all",
+      textMode: "all",
+      writingMode: "all",
+      wrongOnly: false,
+      search: "",
+      order: "default",
+      paintTarget: "好",
+      brushSize: 6,
+      progress: JSON.parse(localStorage.getItem("china-midterm-progress") || "{}")
+    };
+
+    const lessonTabs = document.getElementById("lessonTabs");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const modeTabs = document.getElementById("modeTabs");
+    const textTabs = document.getElementById("textTabs");
+    const writingTabs = document.getElementById("writingTabs");
+    const quizList = document.getElementById("quizList");
+    const textList = document.getElementById("textList");
+    const fillList = document.getElementById("fillList");
+    const writingList = document.getElementById("writingList");
+    const paintCard = document.getElementById("paintCard");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const mainTitle = document.getElementById("mainTitle");
+    const totalCount = document.getElementById("totalCount");
+    const correctCount = document.getElementById("correctCount");
+    const wrongCount = document.getElementById("wrongCount");
+
+    function saveProgress() {
+      localStorage.setItem("china-midterm-progress", JSON.stringify(state.progress));
+    }
+
+    function getStats() {
+      const ids = Object.keys(state.progress);
+      let correct = 0;
+      let wrong = 0;
+      ids.forEach(id => {
+        if (state.progress[id] === "correct") correct += 1;
+        if (state.progress[id] === "wrong") wrong += 1;
+      });
+      return { total: quizzes.length + fillBlanks.length, correct, wrong };
+    }
+
+    function renderTabs() {
+      lessonTabs.innerHTML = lessons.map(lesson => `<button class="${state.lesson === lesson ? "active" : ""}" data-lesson="${lesson}">${lesson}</button>`).join("");
+      categoryTabs.innerHTML = categories.map(cat => `<button class="${state.category === cat.key ? "active" : ""}" data-category="${cat.key}">${cat.label}</button>`).join("");
+      modeTabs.innerHTML = modes.map(mode => `<button class="${state.mode === mode.key ? "active" : ""}" data-mode="${mode.key}">${mode.label}</button>`).join("");
+      textTabs.innerHTML = textModes.map(mode => `<button class="${state.textMode === mode.key ? "active" : ""}" data-textmode="${mode.key}">${mode.label}</button>`).join("");
+      writingTabs.innerHTML = writingModes.map(mode => `<button class="${state.writingMode === mode.key ? "active" : ""}" data-writingmode="${mode.key}">${mode.label}</button>`).join("");
+
+      lessonTabs.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => { state.lesson = btn.dataset.lesson; render(); }));
+      categoryTabs.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => { state.category = btn.dataset.category; render(); }));
+      modeTabs.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => { state.mode = btn.dataset.mode; render(); }));
+      textTabs.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => { state.textMode = btn.dataset.textmode; render(); }));
+      writingTabs.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => { state.writingMode = btn.dataset.writingmode; render(); }));
+
+      modeTabs.classList.toggle("hidden", state.category !== "quiz");
+      textTabs.classList.toggle("hidden", state.category !== "text");
+      writingTabs.classList.toggle("hidden", state.category !== "writing");
+      document.getElementById("wrongOnlyBtn").classList.toggle("hidden", state.category !== "quiz");
+      document.getElementById("shuffleBtn").classList.toggle("hidden", state.category === "writing");
+    }
+
+    function normalize(text) {
+      return (text || "").toLowerCase().replace(/\s+/g, "");
+    }
+
+    function baseLessonFilter(list) {
+      return list.filter(item => state.lesson === "전체" || item.lesson === state.lesson);
+    }
+
+    function quizFiltered() {
+      let list = baseLessonFilter(quizzes);
+      if (state.mode === "picked") list = list.filter(q => q.picked);
+      if (state.mode === "writing") list = list.filter(q => q.writing);
+      if (state.wrongOnly) list = list.filter(q => state.progress[q.id] === "wrong");
+      if (state.search.trim()) {
+        const keyword = normalize(state.search);
+        list = list.filter(q => normalize([q.hanzi, q.meaning, q.display, q.numbered, ...(q.tags || []), ...q.tokens.map(t => `${t.hanzi}${t.base}${t.marked}`)].join(" ")).includes(keyword));
+      }
+      if (state.order === "random") list = [...list].sort(() => Math.random() - 0.5);
+      return list;
+    }
+
+    function textFiltered() {
+      let list = baseLessonFilter(texts);
+      if (state.textMode === "picked") list = list.filter(t => t.picked);
+      if (state.search.trim()) {
+        const keyword = normalize(state.search);
+        list = list.filter(t => normalize([t.title, t.summary, ...t.lines.map(line => `${line.hanzi} ${line.pinyin} ${line.korean}`)].join(" ")).includes(keyword));
+      }
+      return list;
+    }
+
+    function fillFiltered() {
+      let list = baseLessonFilter(fillBlanks);
+      if (state.search.trim()) {
+        const keyword = normalize(state.search);
+        list = list.filter(f => normalize([f.prompt, f.answer, f.pinyin, f.korean, ...f.options].join(" ")).includes(keyword));
+      }
+      if (state.order === "random") list = [...list].sort(() => Math.random() - 0.5);
+      return list;
+    }
+
+    function writingFiltered() {
+      let list = baseLessonFilter(writingChars);
+      if (state.writingMode === "writing") list = list.filter(w => w.writing && !w.name);
+      if (state.writingMode === "name") list = list.filter(w => w.name);
+      if (state.search.trim()) {
+        const keyword = normalize(state.search);
+        list = list.filter(w => normalize(`${w.char} ${w.pinyin} ${w.meaning}`).includes(keyword));
+      }
+      return list;
+    }
+
+    function createToneButtons(cardId, idx) {
+      return [0,1,2,3,4].map(n => `<button class="tone-btn" type="button" data-card="${cardId}" data-token="${idx}" data-tone="${n}">${n === 0 ? "0(경)" : n}</button>`).join("");
+    }
+
+    function showSection(section) {
+      document.getElementById("quizSection").classList.toggle("hidden", section !== "quiz");
+      document.getElementById("textSection").classList.toggle("hidden", section !== "text");
+      document.getElementById("fillSection").classList.toggle("hidden", section !== "fill");
+      document.getElementById("writingSection").classList.toggle("hidden", section !== "writing");
+    }
+
+    function renderQuizCards() {
+      const list = quizFiltered();
+      mainTitle.textContent = `${state.lesson} · 성조 퀴즈`;
+      if (!list.length) return false;
+      quizList.innerHTML = list.map(q => {
+        const progress = state.progress[q.id];
+        return `
+          <article class="quiz-card" data-id="${q.id}">
+            <div class="quiz-head">
+              <div>
+                <div class="hanzi">${q.hanzi}</div>
+                <div class="meaning">${q.title} · ${q.meaning}</div>
+                <div class="badge-row">
+                  <span class="badge">${q.lesson}</span>
+                  ${q.picked ? '<span class="badge">교수님 찝음</span>' : ''}
+                  ${q.writing ? '<span class="badge">쓰기 대상</span>' : ''}
+                  ${(q.tags || []).map(tag => `<span class="badge">${tag}</span>`).join('')}
+                  ${progress === "correct" ? '<span class="badge">최근 정답 ✅</span>' : ''}
+                  ${progress === "wrong" ? '<span class="badge">최근 오답 ❌</span>' : ''}
+                </div>
+              </div>
+            </div>
+            <div class="tokens">
+              ${q.tokens.map((token, idx) => `
+                <div class="token-row">
+                  <div class="token-top">
+                    <div class="token-hanzi">${token.hanzi}</div>
+                    <div class="token-base">${token.base}</div>
+                  </div>
+                  <div class="tone-buttons">${createToneButtons(q.id, idx)}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="check-row" style="margin-top:16px;">
+              <button class="primary check-btn" type="button" data-check="${q.id}">제출</button>
+              <button class="secondary reveal-btn" type="button" data-reveal="${q.id}">정답 보기</button>
+              <button class="secondary reset-btn" type="button" data-reset="${q.id}">선택 초기화</button>
+            </div>
+            <div class="result" id="result-${q.id}"></div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".tone-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".quiz-card");
+          const token = btn.dataset.token;
+          card.querySelectorAll(`.tone-btn[data-token="${token}"]`).forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+      });
+
+      document.querySelectorAll(".check-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.check;
+          const quiz = list.find(item => item.id === id);
+          const card = btn.closest(".quiz-card");
+          const answers = quiz.tokens.map((_, idx) => {
+            const selected = card.querySelector(`.tone-btn.selected[data-token="${idx}"]`);
+            return selected ? Number(selected.dataset.tone) : null;
+          });
+          const result = document.getElementById(`result-${id}`);
+          if (answers.includes(null)) {
+            result.className = "result bad";
+            result.innerHTML = `아직 안 고른 음절이 있어 👀<br>모든 글자의 성조를 먼저 골라줘.`;
+            return;
+          }
+          const isCorrect = answers.every((value, idx) => value === quiz.tokens[idx].tone);
+          state.progress[id] = isCorrect ? "correct" : "wrong";
+          saveProgress();
+          renderStats();
+          if (isCorrect) {
+            result.className = "result good";
+            result.innerHTML = `맞았어! ✅<div class="pinyin-big">(${quiz.display})</div><div class="number-pinyin">숫자병음: ${quiz.numbered}</div>`;
+          } else {
+            const wrongList = quiz.tokens.map((token, idx) => `<div>${answers[idx] === token.tone ? '✅' : '❌'} <strong>${token.hanzi}</strong> : 내 선택 ${answers[idx]} / 정답 ${token.tone}</div>`).join('');
+            result.className = "result bad";
+            result.innerHTML = `틀렸어! ❌<div class="pinyin-big">정답은 (${quiz.display})</div><div class="number-pinyin">숫자병음: ${quiz.numbered}</div><div style="margin-top:10px">${wrongList}</div>`;
+          }
+        });
+      });
+
+      document.querySelectorAll(".reveal-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const quiz = list.find(item => item.id === btn.dataset.reveal);
+          const result = document.getElementById(`result-${quiz.id}`);
+          result.className = "result good";
+          result.innerHTML = `정답 보기 👀<div class="pinyin-big">(${quiz.display})</div><div class="number-pinyin">숫자병음: ${quiz.numbered}</div>`;
+        });
+      });
+
+      document.querySelectorAll(".reset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".quiz-card");
+          card.querySelectorAll(".tone-btn").forEach(b => b.classList.remove("selected"));
+          const result = card.querySelector(".result");
+          result.className = "result";
+          result.innerHTML = "";
+        });
+      });
+
+      return true;
+    }
+
+    function renderTexts() {
+      const list = textFiltered();
+      mainTitle.textContent = `${state.lesson} · 본문 보기`;
+      if (!list.length) return false;
+      textList.innerHTML = list.map(t => `
+        <article class="text-card">
+          <div class="text-head">
+            <div>
+              <div class="text-title">${t.title}</div>
+              <div class="text-meaning">${t.summary}</div>
+              <div class="badge-row">
+                <span class="badge">${t.lesson}</span>
+                ${t.picked ? '<span class="badge">교수님 범위</span>' : ''}
+              </div>
+            </div>
+          </div>
+          <div class="dialogue">
+            ${t.lines.map(line => `
+              <div class="line">
+                <div class="line-speaker">${line.speaker}</div>
+                <div class="line-hanzi">${line.hanzi}</div>
+                <div class="line-pinyin">${line.pinyin}</div>
+                <div class="line-korean">${line.korean}</div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+      return true;
+    }
+
+    function renderFillBlanks() {
+      const list = fillFiltered();
+      mainTitle.textContent = `${state.lesson} · 빈칸 채우기`;
+      if (!list.length) return false;
+      fillList.innerHTML = list.map(item => `
+        <article class="fill-card" data-fill-id="${item.id}">
+          <div class="fill-head">
+            <div>
+              <div class="text-title">${item.title}</div>
+              <div class="fill-meta">사진 속 빈칸 채우기 스타일로 다시 만든 문제</div>
+              <div class="badge-row"><span class="badge">${item.lesson}</span>${item.picked ? '<span class="badge">교수님 범위</span>' : ''}</div>
+            </div>
+          </div>
+          <div class="fill-question">${item.prompt.replace(/\n/g, '<br>')}</div>
+          <div class="fill-options">
+            ${item.options.map(option => `<button class="fill-option" type="button" data-fill-option="${item.id}" data-value="${option}">${option}<br><small>${option === item.answer ? '' : ''}</small></button>`).join("")}
+          </div>
+          <div class="fill-actions" style="margin-top:16px;">
+            <button class="primary fill-check" type="button" data-fill-check="${item.id}">정답 확인</button>
+            <button class="secondary fill-reveal" type="button" data-fill-reveal="${item.id}">답 보기</button>
+            <button class="secondary fill-reset" type="button" data-fill-reset="${item.id}">초기화</button>
+          </div>
+          <div class="fill-result" id="fill-result-${item.id}"></div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".fill-option").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".fill-card");
+          card.querySelectorAll(".fill-option").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+      });
+
+      document.querySelectorAll(".fill-check").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = list.find(x => x.id === btn.dataset.fillCheck);
+          const card = btn.closest(".fill-card");
+          const selected = card.querySelector(".fill-option.selected");
+          const result = document.getElementById(`fill-result-${item.id}`);
+          if (!selected) {
+            result.className = "fill-result bad";
+            result.innerHTML = `보기 하나를 먼저 골라줘 👀`;
+            return;
+          }
+          const value = selected.dataset.value;
+          const ok = value === item.answer;
+          state.progress[item.id] = ok ? "correct" : "wrong";
+          saveProgress();
+          renderStats();
+          if (ok) {
+            result.className = "fill-result good";
+            result.innerHTML = `맞았어! ✅<div class="fill-answer">${item.answer}</div><div class="fill-hint">병음: ${item.pinyin}<br>뜻: ${item.korean}</div>`;
+          } else {
+            result.className = "fill-result bad";
+            result.innerHTML = `틀렸어! ❌<div class="fill-answer">정답: ${item.answer}</div><div class="fill-hint">병음: ${item.pinyin}<br>뜻: ${item.korean}</div>`;
+          }
+        });
+      });
+
+      document.querySelectorAll(".fill-reveal").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = list.find(x => x.id === btn.dataset.fillReveal);
+          const result = document.getElementById(`fill-result-${item.id}`);
+          result.className = "fill-result good";
+          result.innerHTML = `정답 보기 👀<div class="fill-answer">${item.answer}</div><div class="fill-hint">병음: ${item.pinyin}<br>뜻: ${item.korean}</div>`;
+        });
+      });
+
+      document.querySelectorAll(".fill-reset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".fill-card");
+          card.querySelectorAll(".fill-option").forEach(b => b.classList.remove("selected"));
+          const result = card.querySelector(".fill-result");
+          result.className = "fill-result";
+          result.innerHTML = "";
+        });
+      });
+
+      return true;
+    }
+
+    function renderWriting() {
+      const list = writingFiltered();
+      mainTitle.textContent = `${state.lesson} · 한자 쓰기`;
+      if (!list.length) return false;
+      writingList.innerHTML = list.map(item => `
+        <article class="writing-card">
+          <div class="writing-head">
+            <div>
+              <div class="writing-char">${item.char}</div>
+              <div class="writing-meaning">${item.meaning}</div>
+              <div class="badge-row"><span class="badge">${item.lesson}</span>${item.name ? '<span class="badge">내 이름</span>' : ''}${item.writing ? '<span class="badge">쓰기 대상</span>' : ''}</div>
+            </div>
+            <div class="writing-pinyin">${item.pinyin}</div>
+          </div>
+          <div class="stroke-sheet">
+            <div class="trace-box"><span>${item.char}</span></div>
+            <div class="trace-box"><span>${item.char}</span></div>
+          </div>
+          <div class="check-row" style="margin-top:14px;">
+            <button class="primary set-paint-target" data-char="${item.char}">그림판에 띄우기</button>
+          </div>
+        </article>
+      `).join("");
+
+      paintCard.innerHTML = `
+        <div class="writing-head">
+          <div>
+            <div class="text-title">간이 그림판 ✏️</div>
+            <div class="paint-help">선택한 글자를 보고 직접 써보는 연습칸이야. 가운데 선에 맞춰서 써보자.</div>
+            <div class="badge-row"><span class="badge">현재 연습 글자</span><span class="badge paint-target" id="paintTargetLabel">${state.paintTarget}</span></div>
+          </div>
+        </div>
+        <div class="paint-tools">
+          <button class="secondary" id="clearCanvasBtn">지우기</button>
+          <button class="secondary" id="gridToggleBtn">격자 유지</button>
+          <label class="paint-size">굵기 <input id="brushRange" type="range" min="2" max="20" value="${state.brushSize}" /></label>
+        </div>
+        <div class="paint-canvas-wrap">
+          <canvas id="writingCanvas" width="900" height="540"></canvas>
+        </div>
+      `;
+
+      document.querySelectorAll(".set-paint-target").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.paintTarget = btn.dataset.char;
+          renderWriting();
+        });
+      });
+
+      initCanvas();
+      return true;
+    }
+
+    function initCanvas() {
+      const canvas = document.getElementById("writingCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const label = document.getElementById("paintTargetLabel");
+      label.textContent = state.paintTarget;
+      let drawing = false;
+
+      function drawGuide() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.save();
+        ctx.font = '220px "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = 'rgba(99, 185, 127, 0.14)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(state.paintTarget, canvas.width / 2, canvas.height / 2);
+        ctx.restore();
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      drawGuide();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#1d6f43';
+      ctx.lineWidth = state.brushSize;
+
+      function start(e) {
+        drawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+      function move(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineWidth = state.brushSize;
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+      function end() { drawing = false; ctx.beginPath(); }
+
+      canvas.onmousedown = start;
+      canvas.onmousemove = move;
+      window.onmouseup = end;
+      canvas.ontouchstart = start;
+      canvas.ontouchmove = move;
+      canvas.ontouchend = end;
+
+      document.getElementById("clearCanvasBtn").onclick = () => drawGuide();
+      document.getElementById("brushRange").oninput = (e) => { state.brushSize = Number(e.target.value); };
+      document.getElementById("gridToggleBtn").onclick = () => { drawGuide(); };
+    }
+
+    function renderStats() {
+      const stats = getStats();
+      totalCount.textContent = stats.total;
+      correctCount.textContent = stats.correct;
+      wrongCount.textContent = stats.wrong;
+    }
+
+    function renderCurrentSection() {
+      showSection(state.category);
+      quizList.innerHTML = "";
+      textList.innerHTML = "";
+      fillList.innerHTML = "";
+      writingList.innerHTML = "";
+      paintCard.innerHTML = "";
+      let has = false;
+      if (state.category === "quiz") has = renderQuizCards();
+      if (state.category === "text") has = renderTexts();
+      if (state.category === "fill") has = renderFillBlanks();
+      if (state.category === "writing") has = renderWriting();
+      emptyState.style.display = has ? "none" : "block";
+    }
+
+    function render() {
+      renderTabs();
+      renderCurrentSection();
+      renderStats();
+      document.getElementById("wrongOnlyBtn").classList.toggle("active", state.wrongOnly);
+      document.getElementById("shuffleBtn").classList.toggle("active", state.order === "random");
+    }
+
+    searchInput.addEventListener("input", e => { state.search = e.target.value; render(); });
+    document.getElementById("shuffleBtn").addEventListener("click", () => { state.order = state.order === "random" ? "default" : "random"; render(); });
+    document.getElementById("wrongOnlyBtn").addEventListener("click", () => { state.wrongOnly = !state.wrongOnly; render(); });
+    document.getElementById("resetProgressBtn").addEventListener("click", () => { state.progress = {}; saveProgress(); render(); });
+
+    render();
+  </script>
+</body>
+</html>
